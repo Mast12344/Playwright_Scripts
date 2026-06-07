@@ -1,0 +1,3 @@
+Running in beforeEach
+Executing ComposeTest
+Running in AfterEach

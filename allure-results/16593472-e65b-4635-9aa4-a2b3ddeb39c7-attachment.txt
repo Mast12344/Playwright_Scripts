@@ -1,0 +1,17 @@
+No of checkboxes 8
+ 2 Star    false
+ 3 Star    false
+ 4 Star    false
+ 5 Star    false
+ 2 Double
+			
+		    false
+ 2 Queen
+			
+		    false
+ 1 Queen
+			
+		    false
+ 1 King
+			
+		    false

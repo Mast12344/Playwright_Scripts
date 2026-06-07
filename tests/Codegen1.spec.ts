@@ -1,0 +1,34 @@
+import { test, expect } from '@playwright/test';
+
+test('test', async ({ page }) => {
+  await page.goto('https://qa-practice.netlify.app/register');
+  await page.getByRole('textbox', { name: 'First Name' }).click();
+  await page.getByRole('textbox', { name: 'First Name' }).fill('masthan');
+  await page.getByRole('textbox', { name: 'Last Name Phone number Country' }).click();
+  await page.getByRole('textbox', { name: 'Last Name Phone number Country' }).fill('basha');
+  await page.getByRole('textbox', { name: 'Enter phone number' }).click();
+  await page.getByRole('textbox', { name: 'Last Name Phone number Country' }).click();
+  await page.getByRole('textbox', { name: 'Last Name Phone number Country' }).fill('');
+  await page.getByRole('textbox', { name: 'First Name' }).click();
+  await expect(page.getByRole('textbox', { name: 'First Name' })).toHaveValue('masthan');
+  await page.getByRole('textbox', { name: 'First Name' }).click();
+  await page.getByRole('textbox', { name: 'Last Name Phone number Country' }).click();
+  await page.getByRole('textbox', { name: 'Last Name Phone number Country' }).click();
+  await page.getByRole('textbox', { name: 'Last Name Phone number Country' }).fill('shahan');
+  await expect(page.getByRole('textbox', { name: 'Last Name Phone number Country' })).toHaveValue('shahan');
+  await page.getByRole('textbox', { name: 'Enter phone number' }).click();
+  await page.getByRole('textbox', { name: 'Enter phone number' }).fill('987878787888');
+  await expect(page.getByRole('textbox', { name: 'Enter phone number' })).toHaveValue('987878787888');
+  await page.locator('#countries_dropdown_menu').selectOption('Argentina');
+  await expect(page.locator('#countries_dropdown_menu')).toHaveValue('Argentina');
+  await page.getByRole('textbox', { name: 'Enter email' }).click();
+  await page.getByRole('textbox', { name: 'Enter email' }).click();
+  await page.getByRole('textbox', { name: 'Enter email' }).press('CapsLock');
+  await page.getByRole('textbox', { name: 'Enter email' }).fill('A');
+  await page.getByRole('textbox', { name: 'Enter email' }).press('CapsLock');
+  await page.getByRole('textbox', { name: 'Enter email' }).fill('Ameerpet@gmail.com');
+  await page.getByRole('textbox', { name: 'Password' }).click();
+  await page.getByRole('textbox', { name: 'Password' }).fill('mmb@123');
+  await page.getByRole('checkbox', { name: 'I agree with the terms and' }).check();
+  await page.getByRole('button', { name: 'Register' }).click();
+});
